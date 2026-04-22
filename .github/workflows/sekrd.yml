@@ -1,0 +1,19 @@
+name: Security (Sekrd)
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+  security-events: write
+  pull-requests: write
+jobs:
+  sekrd:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: sekrdcom/sekrd-action@v1
+        with:
+          url: https://example.com
+          api-key: ${{ secrets.SEKRD_API_KEY }}
+          scan-type: free
+          fail-on: never
+          upload-sarif: false
+          comment-on-pr: false
